@@ -7,7 +7,7 @@
 从发布页复制安装包 HTTPS 地址（或使用一键安装脚本）：
 
 ```sh
-npm install -g --ignore-scripts '<发布页提供的 tag-jwt-verify-0.2.0.tgz 地址>'
+npm install -g --ignore-scripts '<发布页提供的 tag-jwt-verify-0.3.0.tgz 地址>'
 tag-jwt-verify help
 ```
 
@@ -24,7 +24,7 @@ tag-jwt-verify help
 | `jwks` | 测试 JWKS 公钥服务或本地文件的连通性、延迟、RSA 密钥规格与 `kid` 匹配 |
 | `mock` | 生成本地测试用的临时 RSA-2048 密钥对、`jwks.json`、`public.pem` 与测试签名 JWT |
 | `selftest` | 运行内置加解密与校验规则自检（无需联网或配置环境变量，适合冒烟验收） |
-| `version` | 输出当前版本号（`0.2.0`） |
+| `version` | 输出当前版本号（`0.3.0`） |
 
 ## 常用示例
 
