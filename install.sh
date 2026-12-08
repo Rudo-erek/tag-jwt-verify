@@ -15,15 +15,15 @@ install_tag_jwt() (
 
   install_tmpdir="$(mktemp -d "${TMPDIR:-/tmp}/tag-jwt-install.XXXXXXXX")"
   trap 'rm -rf -- "$install_tmpdir"' EXIT
-  archive="$install_tmpdir/tag-jwt-verify-0.4.0.tgz"
+  archive="$install_tmpdir/tag-jwt-verify-0.5.0-login-mock.0.tgz"
   curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 60 \
-    'https://github.com/Rudo-erek/tag-jwt-verify/releases/download/v0.4.0/tag-jwt-verify-0.4.0.tgz' -o "$archive"
+    'https://github.com/Rudo-erek/tag-jwt-verify/releases/download/v0.5.0-login-mock.0/tag-jwt-verify-0.5.0-login-mock.0.tgz' -o "$archive"
 
   node -e '
     const fs = require("node:fs");
     const crypto = require("node:crypto");
     const digest = crypto.createHash("sha256").update(fs.readFileSync(process.argv[1])).digest("hex");
-    if (digest !== "daee6c0479438f19f06bffbb350cc4092f680c0a42a1993b0fb83f394c8913ae") {
+    if (digest !== "22933fb4795ea4cf1f6b9bfc6301e962beeece1131f66aa0e3ce9a1b33988b85") {
       console.error("安装失败：安装包 SHA-256 不匹配，已停止安装。");
       process.exit(1);
     }

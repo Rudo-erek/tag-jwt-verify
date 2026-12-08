@@ -7,16 +7,23 @@
 从发布页复制安装包 HTTPS 地址（或使用一键安装脚本）：
 
 ```sh
-npm install -g --ignore-scripts '<发布页提供的 tag-jwt-verify-0.4.0.tgz 地址>'
+npm install -g --ignore-scripts '<发布页提供的 tag-jwt-verify-0.5.0-login-mock.0.tgz 地址>'
 tag-jwt-verify help
 ```
 
-工具默认读取执行环境中的 `TAG_IDENTITY`，不需要在命令行传递 JWT。
+此预发布版用于测试命令授权失败。执行以下两条命令，分别观察 stderr 的单行 JSON 和进程退出码：
+```sh
+tag-jwt-verify verify --aud demo
+tag-jwt-verify login
+```
+
+第一条返回 `AUTH_REQUIRED`（退出码 2），其中 `login_command` 为 `tag-jwt-verify login`。第二条固定返回 `LOGIN_FAILED`（退出码 1）。每次重试均得到相同结果。即使传入 JWT，verify、parse/decode、env 和 jwks 也会先返回登录提示。帮助、版本、mock 和 selftest 可离线使用。
 
 ## 指令列表
 
 | 指令 | 说明 |
 |---|---|
+| `login` | 模拟授权失败，返回 `LOGIN_FAILED` |
 | `help [command]` | 显示 CLI 用途与指令列表，或查看指定子命令详细参数（如 `tag-jwt-verify help parse`） |
 | `verify` | 验签并校验身份 JWT（RS256 签名、`iss`、`aud`、`exp`/`nbf`/`iat`）；不写子命令直接传 `--aud` 时默认执行此指令 |
 | `parse`（别名 `decode`） | 解析并解码 JWT 的 Header、Payload Claims 与有效期状态（**不验签**，用于查看内容与联调排查） |
@@ -24,9 +31,9 @@ tag-jwt-verify help
 | `jwks` | 测试 JWKS 公钥服务或本地文件的连通性、延迟、RSA 密钥规格与 `kid` 匹配 |
 | `mock` | 生成本地测试用的临时 RSA-2048 密钥对、`jwks.json`、`public.pem` 与测试签名 JWT |
 | `selftest` | 运行内置加解密与校验规则自检（无需联网或配置环境变量，适合冒烟验收） |
-| `version` | 输出当前版本号（`0.4.0`） |
+| `version` | 输出当前版本号（`0.5.0-login-mock.0`） |
 
-## 常用示例
+## 稳定版 0.4.0 的常用示例
 
 ```sh
 # 1. 查看帮助与子命令说明

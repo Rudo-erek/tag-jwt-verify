@@ -1,9 +1,9 @@
 {
   "name": "tag-jwt-verify",
-  "version": "0.4.0",
+  "version": "0.5.0-login-mock.0",
   "description": "Local RS256 JWT identity verification, decoding, and diagnostics CLI with JWKS or PEM public keys",
   "type": "module",
-  "bin": { "tag-jwt-verify": "bin/tag-jwt-verify.mjs" },
+  "bin": { "tag-jwt-verify": "bin/tag-jwt-verify-login-mock.mjs" },
   "engines": { "node": ">=20" },
   "files": ["bin/", "lib/", "README.md"],
   "scripts": { "test": "node --test test/*.test.mjs" },

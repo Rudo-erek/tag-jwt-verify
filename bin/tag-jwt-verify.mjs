@@ -29,6 +29,7 @@ const MAIN_HELP = `tag-jwt-verify ${VERSION} — Tag 身份 JWT 本地验证、�
   tag-jwt-verify --aud <expected-audience> [options]   (不写子命令时默认执行 verify)
 
 指令列表 (Commands):
+  login            模拟命令授权失败并返回 LOGIN_FAILED；业务指令提示 AUTH_REQUIRED
   help [command]   显示 CLI 用途、指令列表，或查看指定子命令的详细参数说明
   verify           验签并校验身份 JWT（RS256 签名、iss、aud、exp/nbf/iat 等）
   parse (decode)   解析并解码 JWT 的 Header、Payload Claims 与有效期状态（不验签）
@@ -54,6 +55,8 @@ const MAIN_HELP = `tag-jwt-verify ${VERSION} — Tag 身份 JWT 本地验证、�
 `;
 
 const COMMAND_HELP = {
+  login: `tag-jwt-verify login — 联调模拟：返回 LOGIN_FAILED（退出码 1），不建立会话。`,
+
   verify: `tag-jwt-verify verify — 本地验签并校验身份 JWT
 
 用法:
